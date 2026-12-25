@@ -5,7 +5,7 @@
   "description": "Linux desktop shell for OpenChatX",
   "main": "main.cjs",
   "scripts": {
-    "package": "electron-builder --linux deb --x64"
+    "package": "electron-builder --linux deb --x64 --publish never"
   },
   "devDependencies": {
     "electron": "45.8.2",
@@ -43,18 +43,28 @@
       "synopsis": "Local AI agent runtime and dashboard",
       "description": "OpenChatX desktop app, local Runtime, and Dashboard.",
       "desktop": {
-        "Name": "OpenChatX",
-        "Comment": "Local AI agent runtime and dashboard",
-        "Categories": "Development;Utility;"
-      },
+        "entry": {
+          "Name": "OpenChatX",
+          "Comment": "Local AI agent runtime and dashboard",
+          "Categories": "Development;Utility;"
+        }
+      }
+    },
+    "deb": {
       "depends": [
         "libgtk-3-0t64",
+        "libnotify4",
         "libnss3",
         "libxss1",
+        "libxtst6",
+        "xdg-utils",
+        "libatspi2.0-0t64",
+        "libuuid1",
+        "libsecret-1-0",
         "libasound2t64",
-        "libgbm1",
-        "libsecret-1-0"
-      ]
+        "libgbm1"
+      ],
+      "recommends": []
     }
   }
 }
