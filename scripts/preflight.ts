@@ -26,7 +26,7 @@ export async function checkPublicRuntime(
   const errors: string[] = []
 
   if (!isSupportedHostPlatform(platform)) {
-    errors.push("This release supports macOS and native Windows only.")
+    errors.push("This release supports macOS, Windows, and Linux hosts only.")
   }
   if (!isSupportedArchitecture(process.arch)) {
     errors.push("This release supports arm64 and x64 hosts only.")
@@ -72,6 +72,11 @@ function checkTunnelClient(tunnelProfile: string, platform: NodeJS.Platform): st
   const check = spawnSync(executable, ["--help"], { encoding: "utf8", windowsHide: true })
 
   if (hasErrorCode(check.error, "ENOENT")) {
+    if (platform === "linux") {
+      return [
+        "OpenAI tunnel-client is not installed. Download the matching Linux build from openai/tunnel-client releases and put it on PATH.",
+      ]
+    }
     return [
       platform === "win32"
         ? "OpenAI tunnel-client is not installed. Download the Windows build from openai/tunnel-client releases and put tunnel-client.exe on PATH."

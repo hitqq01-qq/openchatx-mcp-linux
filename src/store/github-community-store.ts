@@ -50,11 +50,13 @@ export const communityManifestSchema = z.object({
     .default({ shell: false, network: false, filesystem: false, secrets: false }),
   compatibility: z
     .object({
-      platforms: z.array(z.enum(["darwin", "win32", "linux"])).default(["darwin", "win32"]),
+      platforms: z
+        .array(z.enum(["darwin", "win32", "linux"]))
+        .default(["darwin", "win32", "linux"]),
       architectures: z.array(z.enum(["x64", "arm64"])).default(["x64", "arm64"]),
       min_openchatx_version: z.string().optional(),
     })
-    .default({ platforms: ["darwin", "win32"], architectures: ["x64", "arm64"] }),
+    .default({ platforms: ["darwin", "win32", "linux"], architectures: ["x64", "arm64"] }),
   dependencies: z
     .object({
       executables: z.array(z.string().min(1)).default([]),

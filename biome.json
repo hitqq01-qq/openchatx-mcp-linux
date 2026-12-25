@@ -13,6 +13,7 @@
       "!!dist-desktop",
       "!!desktop/windows/bin",
       "!!desktop/windows/obj",
+      "!!desktop/linux/main.cjs",
       "!!coverage",
       "!!vendor",
       "!!ui",

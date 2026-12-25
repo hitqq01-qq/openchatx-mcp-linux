@@ -343,7 +343,7 @@ export class CapabilityStoreService {
   async requirementStatus(entry: StoreEntry): Promise<CapabilityRequirementStatus> {
     const manifest = entry.source === "github" ? entry.manifest : undefined
     const compatibility = manifest?.compatibility ?? {
-      platforms: ["darwin", "win32"],
+      platforms: ["darwin", "win32", "linux"],
       architectures: ["x64", "arm64"],
     }
     const dependencies = manifest?.dependencies ?? {

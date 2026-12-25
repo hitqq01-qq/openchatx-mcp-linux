@@ -8,15 +8,16 @@ import { z } from "zod"
 // CommonJS lets the built loader serve PM2's ecosystem file as well as the ESM runtime.
 const defaultConfigPath =
   process.env.OPENCHATX_PUBLIC_CONFIG?.trim() || resolve(__dirname, "../.openchatx/config.toml")
+function defaultShellPath(): "pwsh.exe" | "/bin/bash" | "/bin/zsh" {
+  if (process.platform === "win32") return "pwsh.exe"
+  if (process.platform === "linux") return "/bin/bash"
+  return "/bin/zsh"
+}
 const publicConfigSchema = z.object({
   state_dir: z.string().trim().min(1).default("~/.openchatx-mcp"),
   port: z.number().int().min(1).max(65535).default(8001),
   shell: z.object({
-    path: z
-      .string()
-      .trim()
-      .min(1)
-      .default(process.platform === "win32" ? "pwsh.exe" : "/bin/zsh"),
+    path: z.string().trim().min(1).default(defaultShellPath()),
     rtk: z.boolean().default(false),
   }),
   tunnel: z.object({

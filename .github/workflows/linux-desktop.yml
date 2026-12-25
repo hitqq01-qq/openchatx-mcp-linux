@@ -1,0 +1,66 @@
+name: Linux Desktop
+
+on:
+  push:
+    branches: [linux-desktop]
+  pull_request:
+    branches: [main]
+    paths:
+      - "desktop/linux/**"
+      - "scripts/desktop-linux.ts"
+      - "src/**"
+      - "ui/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/linux-desktop.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Ubuntu 26.04 x64 .deb
+    runs-on: ubuntu-26.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.18.0
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            ui/package-lock.json
+            desktop/linux/package-lock.json
+      - name: Install Linux build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes build-essential dpkg-dev libasound2t64 libgbm-dev libgtk-3-dev libnss3 libsecret-1-dev libxss1 python3 unzip
+      - name: Install project dependencies
+        run: |
+          npm ci --force
+          npm --prefix ui ci
+          npm --prefix desktop/linux ci
+      - name: Configure defaults and validate source
+        run: |
+          npm run setup -- --config-only
+          npm run lint
+          npm run typecheck
+          npm --prefix ui run lint
+      - name: Build Ubuntu desktop package
+        run: npm run desktop:linux:build
+      - name: Verify Debian package metadata
+        run: |
+          PACKAGE="$(find dist-desktop -maxdepth 1 -name 'OpenChatX-*.deb' -print -quit)"
+          test -n "$PACKAGE"
+          dpkg-deb --info "$PACKAGE"
+          dpkg-deb --field "$PACKAGE" Package | grep -qi openchatx
+          dpkg-deb --field "$PACKAGE" Architecture | grep -qx amd64
+          dpkg-deb --contents "$PACKAGE" | grep -q '/resources/runtime/bin/node'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OpenChatX-linux-ubuntu-26.04-x64
+          path: dist-desktop/OpenChatX-*.deb
+          if-no-files-found: error
+          retention-days: 14

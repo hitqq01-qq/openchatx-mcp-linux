@@ -3,24 +3,26 @@ import process from "node:process"
 
 const LINE_BREAK_RE = /\r?\n/u
 
-export type SupportedHostPlatform = "darwin" | "win32"
+export type SupportedHostPlatform = "darwin" | "win32" | "linux"
 
 export function isSupportedHostPlatform(
   platform: NodeJS.Platform = process.platform
 ): platform is SupportedHostPlatform {
-  return platform === "darwin" || platform === "win32"
+  return platform === "darwin" || platform === "win32" || platform === "linux"
 }
 
 export function hostDisplayName(platform: NodeJS.Platform = process.platform): string {
   if (platform === "win32") return "Windows"
   if (platform === "darwin") return "macOS"
+  if (platform === "linux") return "Linux"
   return platform
 }
 
 export function defaultShellPath(
   platform: NodeJS.Platform = process.platform
-): "pwsh.exe" | "/bin/zsh" {
-  return platform === "win32" ? "pwsh.exe" : "/bin/zsh"
+): "pwsh.exe" | "/bin/zsh" | "/bin/bash" {
+  if (platform === "win32") return "pwsh.exe"
+  return platform === "linux" ? "/bin/bash" : "/bin/zsh"
 }
 
 export function resolveConfiguredShell(

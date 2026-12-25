@@ -11,17 +11,19 @@ import {
   shellCommandArgs,
 } from "../src/host-platform.js"
 
-test("host platform helpers describe macOS and native Windows", () => {
+test("host platform helpers describe macOS, Windows, and Linux", () => {
   assert.equal(isSupportedHostPlatform("darwin"), true)
   assert.equal(isSupportedHostPlatform("win32"), true)
-  assert.equal(isSupportedHostPlatform("linux"), false)
+  assert.equal(isSupportedHostPlatform("linux"), true)
   assert.equal(hostDisplayName("darwin"), "macOS")
   assert.equal(hostDisplayName("win32"), "Windows")
+  assert.equal(hostDisplayName("linux"), "Linux")
 })
 
 test("shell command construction is platform-native", () => {
   assert.equal(defaultShellPath("darwin"), "/bin/zsh")
   assert.equal(defaultShellPath("win32"), "pwsh.exe")
+  assert.equal(defaultShellPath("linux"), "/bin/bash")
   assert.deepEqual(shellCommandArgs("echo ok", "darwin"), ["-f", "-c", "echo ok"])
   assert.deepEqual(shellCommandArgs("Write-Output ok", "win32"), [
     "-NoLogo",

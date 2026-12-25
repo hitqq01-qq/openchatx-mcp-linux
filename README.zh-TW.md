@@ -78,6 +78,10 @@ Windows on ARM 下載：
 > **Windows may warn because the binary is unsigned.**
 > 目前 Windows 版本沒有 Authenticode 簽章，因此 Windows 可能顯示 SmartScreen 警告。請只從本專案的 GitHub Releases 下載。
 
+### Ubuntu Linux（x64）
+
+Linux 桌面版以 Ubuntu 26.04 LTS 建置，提供原生桌面視窗與本機 Runtime，不是只在瀏覽器開啟的安裝方式。從 fork 的 [Linux Desktop Actions](https://github.com/hitqq01-qq/openchatx-mcp-linux/actions/workflows/linux-desktop.yml) 下載最新成功工作流程的 `OpenChatX-*.deb` artifact，再以軟體安裝程式開啟，或執行 `sudo apt install ./OpenChatX-*.deb`。
+
 最新版：
 
 https://github.com/WealthyV/openchatx-mcp/releases/latest

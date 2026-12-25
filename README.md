@@ -83,6 +83,10 @@ Portable ZIPs are also available.
 > **Windows may warn because the binary is unsigned.**
 > The Windows build is currently distributed without Authenticode signing. Download it only from this repository's GitHub Releases page.
 
+### Ubuntu Linux (x64)
+
+The Linux desktop build targets Ubuntu 26.04 LTS and installs a native desktop window with the local Runtime; it is not a browser-only shortcut. Download the `OpenChatX-*.deb` artifact from the latest successful [Linux Desktop Actions run](https://github.com/hitqq01-qq/openchatx-mcp-linux/actions/workflows/linux-desktop.yml), then open it with Ubuntu Software or run `sudo apt install ./OpenChatX-*.deb`.
+
 Latest release:
 
 https://github.com/WealthyV/openchatx-mcp/releases/latest
