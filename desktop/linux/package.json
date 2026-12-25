@@ -1,10 +1,10 @@
 {
   "name": "openchatx-desktop-linux",
   "version": "1.6.0",
-  "author": "OpenChatX contributors",
-  "homepage": "https://github.com/hitqq01-qq/openchatx-mcp-linux",
   "private": true,
   "description": "Linux desktop shell for OpenChatX",
+  "homepage": "https://github.com/hitqq01-qq/openchatx-mcp-linux",
+  "author": "OpenChatX contributors",
   "main": "main.cjs",
   "scripts": {
     "package": "electron-builder --linux deb --x64 --publish never"
